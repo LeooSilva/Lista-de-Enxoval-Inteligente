@@ -1,48 +1,52 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readItems, writeItems } from "@/lib/items-store";
-import { toPublicItem } from "@/lib/serialize";
-import { cleanText } from "@/lib/validation";
+import { supabase } from "@/lib/supabase";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
 
-type RouteContext = {
-  params: Promise<{ id: string }>;
-};
+  const body = await request.json();
 
-export async function POST(request: NextRequest, context: RouteContext) {
-  const { id } = await context.params;
-  const body = await request.json().catch(() => ({}));
-  const name = cleanText(body.name, 80);
-  const message = cleanText(body.message, 300);
-
-  if (!name) {
-    return NextResponse.json({ message: "Informe seu nome para reservar." }, { status: 400 });
+  if (!body.name) {
+    return NextResponse.json({ message: "Informe seu nome." }, { status: 400 });
   }
 
-  const items = await readItems();
-  const index = items.findIndex((item) => item.id === id);
+  const { data: current } = await supabase
+    .from("items")
+    .select("*")
+    .eq("id", id)
+    .single();
 
-  if (index === -1) {
-    return NextResponse.json({ message: "Item não encontrado." }, { status: 404 });
+  if (!current) {
+    return NextResponse.json(
+      { message: "Item não encontrado." },
+      { status: 404 },
+    );
   }
-
-  const current = items[index];
 
   if (current.status !== "available") {
-    return NextResponse.json({ message: "Este item não está mais disponível." }, { status: 409 });
+    return NextResponse.json(
+      { message: "Item já reservado." },
+      { status: 400 },
+    );
   }
 
-  const next = {
-    ...current,
-    status: "reserved" as const,
-    reservedBy: name,
-    message: message || undefined,
-    updatedAt: new Date().toISOString(),
-  };
+  const { data, error } = await supabase
+    .from("items")
+    .update({
+      status: "reserved",
+      reserved_by: body.name,
+      message: body.message || null,
+    })
+    .eq("id", id)
+    .select()
+    .single();
 
-  items[index] = next;
-  await writeItems(items);
+  if (error) {
+    return NextResponse.json({ message: error.message }, { status: 500 });
+  }
 
-  return NextResponse.json({ item: toPublicItem(next) });
+  return NextResponse.json(data);
 }

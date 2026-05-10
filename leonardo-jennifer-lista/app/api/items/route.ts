@@ -1,45 +1,37 @@
-import { randomUUID } from "node:crypto";
-import { NextRequest, NextResponse } from "next/server";
-import { readItems, writeItems } from "@/lib/items-store";
-import { toPublicItems } from "@/lib/serialize";
-import { isAdminRequest } from "@/lib/server-auth";
-import { cleanText, isRoom } from "@/lib/validation";
-import type { GiftItem } from "@/types/gift";
+import { NextResponse } from "next/server";
+import { supabase } from "@/lib/supabase";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export async function GET() {
+  const { data, error } = await supabase
+    .from("items")
+    .select("*")
+    .order("created_at", { ascending: true });
 
-export async function GET(request: NextRequest) {
-  const items = await readItems();
-  const payload = isAdminRequest(request) ? items : toPublicItems(items);
-  return NextResponse.json({ items: payload });
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  return NextResponse.json(data);
 }
 
-export async function POST(request: NextRequest) {
-  if (!isAdminRequest(request)) {
-    return NextResponse.json({ message: "Acesso não autorizado." }, { status: 401 });
+export async function POST(request: Request) {
+  const body = await request.json();
+
+  const { data, error } = await supabase
+    .from("items")
+    .insert([
+      {
+        name: body.name,
+        room: body.room,
+        status: "available",
+      },
+    ])
+    .select()
+    .single();
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  const body = await request.json().catch(() => ({}));
-  const name = cleanText(body.name, 80);
-  const room = body.room;
-
-  if (!name || !isRoom(room)) {
-    return NextResponse.json({ message: "Informe nome e cômodo válidos." }, { status: 400 });
-  }
-
-  const now = new Date().toISOString();
-  const newItem: GiftItem = {
-    id: randomUUID(),
-    name,
-    room,
-    status: "available",
-    createdAt: now,
-    updatedAt: now,
-  };
-
-  const items = await readItems();
-  await writeItems([newItem, ...items]);
-
-  return NextResponse.json({ item: newItem }, { status: 201 });
+  return NextResponse.json(data);
 }
