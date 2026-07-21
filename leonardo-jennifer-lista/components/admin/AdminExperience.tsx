@@ -100,13 +100,14 @@ export default function AdminExperience() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, room }),
     });
-    const data = (await response.json()) as { item?: GiftItem; message?: string };
+    
+    const data = await response.json();
 
-    if (!response.ok || !data.item) {
-      throw new Error(data.message ?? "Não foi possível adicionar.");
+    if (!response.ok || !data.id) {
+      throw new Error(data.message ?? data.error ?? "Não foi possível adicionar.");
     }
 
-    setItems((current) => [data.item as GiftItem, ...current]);
+    setItems((current) => [data as GiftItem, ...current]);
     setNotice("Item adicionado.");
   }
 
@@ -116,13 +117,14 @@ export default function AdminExperience() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const data = (await response.json()) as { item?: GiftItem; message?: string };
+    
+    const data = await response.json();
 
-    if (!response.ok || !data.item) {
-      throw new Error(data.message ?? "Não foi possível salvar.");
+    if (!response.ok || !data.id) {
+      throw new Error(data.message ?? data.error ?? "Não foi possível salvar.");
     }
 
-    setItems((current) => current.map((item) => (item.id === id ? (data.item as GiftItem) : item)));
+    setItems((current) => current.map((item) => (item.id === id ? (data as GiftItem) : item)));
     setNotice("Item atualizado.");
   }
 
