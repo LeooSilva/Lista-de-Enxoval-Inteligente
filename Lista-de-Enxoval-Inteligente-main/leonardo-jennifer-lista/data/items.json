@@ -1,0 +1,224 @@
+[
+  {
+    "id": "839a9cb7-25c6-4cab-b0d0-6ffaf9a4c130",
+    "name": "foirno",
+    "room": "Cozinha",
+    "status": "available",
+    "createdAt": "2026-05-10T17:26:27.017Z",
+    "updatedAt": "2026-05-10T17:26:27.017Z"
+  },
+  {
+    "id": "23f15b42-959a-40c4-a782-47b18ef5218d",
+    "name": "tv",
+    "room": "Sala",
+    "status": "purchased",
+    "createdAt": "2026-05-10T17:05:29.620Z",
+    "updatedAt": "2026-05-10T17:05:35.235Z"
+  },
+  {
+    "id": "408f1b5e-d54a-4641-8111-5b8a75fd5389",
+    "name": "robo aspirador",
+    "room": "Sala",
+    "status": "purchased",
+    "createdAt": "2026-05-10T16:55:42.397Z",
+    "updatedAt": "2026-05-10T16:56:18.608Z"
+  },
+  {
+    "id": "sala-sofa",
+    "name": "Sofá",
+    "room": "Sala",
+    "status": "reserved",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-05-10T16:54:37.060Z",
+    "reservedBy": "leonardop",
+    "message": "vou dar o sofa em janeiro apra voces"
+  },
+  {
+    "id": "sala-rack",
+    "name": "Rack da sala",
+    "room": "Sala",
+    "status": "purchased",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-05-10T17:26:13.334Z",
+    "reservedBy": "leonardo",
+    "message": "vu chamar no wpp para resolver"
+  },
+  {
+    "id": "sala-tapete",
+    "name": "Tapete para sala",
+    "room": "Sala",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "sala-cortina",
+    "name": "Cortina",
+    "room": "Sala",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cozinha-air-fryer",
+    "name": "Air Fryer",
+    "room": "Cozinha",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cozinha-liquidificador",
+    "name": "Liquidificador",
+    "room": "Cozinha",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cozinha-pratos",
+    "name": "Jogo de pratos",
+    "room": "Cozinha",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cozinha-faqueiro",
+    "name": "Faqueiro",
+    "room": "Cozinha",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "quarto-cama",
+    "name": "Jogo de cama",
+    "room": "Quarto",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "quarto-travesseiros",
+    "name": "Travesseiros",
+    "room": "Quarto",
+    "status": "reserved",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-05-10T17:26:00.700Z",
+    "reservedBy": "luciana",
+    "message": "iawdjasj"
+  },
+  {
+    "id": "quarto-abajur",
+    "name": "Abajur",
+    "room": "Quarto",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "quarto-cabides",
+    "name": "Cabides",
+    "room": "Quarto",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "quarto-espelho",
+    "name": "Espelho",
+    "room": "Quarto",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "banheiro-toalhas",
+    "name": "Jogo de toalhas",
+    "room": "Banheiro",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "banheiro-lixeira",
+    "name": "Lixeira",
+    "room": "Banheiro",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "banheiro-organizadores",
+    "name": "Organizadores",
+    "room": "Banheiro",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "banheiro-tapete",
+    "name": "Tapete de banheiro",
+    "room": "Banheiro",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "varanda-poltronas",
+    "name": "Poltronas para varanda",
+    "room": "Varanda",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "varanda-mesa",
+    "name": "Mesa lateral",
+    "room": "Varanda",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "varanda-vasos",
+    "name": "Vasos decorativos",
+    "room": "Varanda",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "escritorio-cadeira",
+    "name": "Cadeira de escritório",
+    "room": "Escritório",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "escritorio-luminaria",
+    "name": "Luminária",
+    "room": "Escritório",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "escritorio-organizador",
+    "name": "Organizador",
+    "room": "Escritório",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "escritorio-prateleira",
+    "name": "Prateleira",
+    "room": "Escritório",
+    "status": "available",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]
